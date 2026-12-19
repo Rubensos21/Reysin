@@ -1,0 +1,11 @@
+node_modules
+apps/web/dist
+pnpm-lock.yaml
+AGENTS.md
+CODEX_PROMPT.md
+.git
+
+.playwright-cli
+test-results
+playwright-report
+blob-report

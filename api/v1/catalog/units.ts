@@ -1,0 +1,32 @@
+import type { VercelRequest, VercelResponse } from "@vercel/node";
+import { authenticateRequest } from "../../../src/server/auth/request-auth.js";
+import { respondWithError } from "../../../src/server/http/respond-error.js";
+import { HttpError } from "../../../src/server/errors/http-error.js";
+import {
+  createUnit,
+  listReferences,
+} from "../../../src/server/modules/catalog/catalog-service.js";
+import { unitSchema } from "../../../src/server/modules/catalog/schemas.js";
+
+export default async function unitsHandler(
+  req: VercelRequest,
+  res: VercelResponse,
+): Promise<void> {
+  try {
+    const auth = await authenticateRequest(req);
+    if (req.method === "GET") {
+      res.status(200).json({ items: await listReferences(auth, "units") });
+      return;
+    }
+    if (req.method === "POST") {
+      const input = unitSchema.safeParse(req.body as unknown);
+      if (!input.success) throw input.error;
+      res.status(201).json({ item: await createUnit(auth, input.data) });
+      return;
+    }
+    res.setHeader("Allow", "GET, POST");
+    throw new HttpError(405, "METHOD_NOT_ALLOWED", "Método no permitido.");
+  } catch (error) {
+    respondWithError(error, res);
+  }
+}

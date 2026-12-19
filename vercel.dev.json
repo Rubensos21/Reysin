@@ -1,0 +1,4 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "devCommand": "pnpm --filter @reysin/web exec vite --port $PORT"
+}

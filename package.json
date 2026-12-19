@@ -1,0 +1,47 @@
+{
+  "name": "sistema-inventario-reysin",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "packageManager": "pnpm@12.16.1",
+  "scripts": {
+    "dev": "pnpm --filter @reysin/web dev",
+    "dev:vercel": "node scripts/dev-vercel.mjs",
+    "build": "pnpm --filter @reysin/web build",
+    "typecheck": "pnpm --filter @reysin/web typecheck && tsc --noEmit -p tsconfig.server.json",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:ui": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "supabase": "pnpm dlx supabase@3.0.0",
+    "db:start": "pnpm dlx supabase@3.0.0 start",
+    "db:reset": "pnpm dlx supabase@3.0.0 db reset",
+    "db:test": "pnpm dlx supabase@3.0.0 test db"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.118.0",
+    "decimal.js": "10.6.0",
+    "fflate": "0.8.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "^24.19.2",
+    "@vercel/node": "^5.5.21",
+    "eslint": "^10.14.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.7",
+    "globals": "^17.14.0",
+    "prettier": "^3.6.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.72.1",
+    "vite": "^8.3.5",
+    "vitest": "^4.1.5"
+  }
+}
